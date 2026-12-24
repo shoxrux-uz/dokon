@@ -352,7 +352,8 @@ function joyOzgardi() {
     let m = '';
     try {
       const a = (await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=uz&lat=${n.lat}&lon=${n.lng}`)).json()).address || {};
-      m = [...new Set([[a.road || a.pedestrian, a.house_number].filter(Boolean).join(', '), a.neighbourhood || a.residential || a.quarter, a.suburb || a.city_district || a.village || a.county, a.city || a.town || a.state].filter(Boolean))].join(', ');
+      const k = a.road || a.pedestrian || a.locality;
+      m = [...new Set([k, a.house_number && a.house_number + '-uy', (k === a.locality && k) ? '' : a.neighbourhood || a.residential || a.quarter, a.suburb || a.city_district || a.village || a.county, a.city || a.town || a.state].filter(Boolean))].join(', ');
     } catch (e) {}
     if (X && X.joy === n) { X.manzil = m.slice(0, 200); $('xa').textContent = m || 'Joy belgilandi' }
   }, 700);
